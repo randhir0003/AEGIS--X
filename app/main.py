@@ -245,6 +245,37 @@ elif page == "Live Map":
 
     if valid_reports:
 
+        # Live Map Analytics
+
+        st.subheader("Live Hazard Analytics")
+
+        total_mapped = len(valid_reports)
+
+        high_risk = sum(
+            1 for r in valid_reports
+            if r[6] == "High"
+        )
+
+        critical = sum(
+            1 for r in valid_reports
+            if r[6] == "Critical"
+        )
+
+        pending = sum(
+            1 for r in valid_reports
+            if r[8] == "Pending"
+        )
+
+        c1, c2, c3, c4 = st.columns(4)
+
+        c1.metric("Mapped Incidents", total_mapped)
+        c2.metric("High Risk", high_risk)
+        c3.metric("Critical", critical)
+        c4.metric("Pending Verification", pending)
+
+        st.divider()
+
+
         # Hazard Severity Legend
         st.subheader("🗺️ Hazard Severity Legend")
 
