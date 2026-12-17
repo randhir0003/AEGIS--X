@@ -5,5 +5,3 @@ streamlit-folium
 networkx
 scikit-learn
 osmnx
-networkx
-scikit-learn
