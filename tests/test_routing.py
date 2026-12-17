@@ -1,46 +1,40 @@
 
-import networkx as nx
+from core.road_network import download_city_network
+from core.routing_engine import calculate_real_route
 
-from core.routing_engine import (
-    calculate_route,
-    calculate_risk_cost
+print("Loading Prayagraj road network...")
+
+graph = download_city_network(
+    "Prayagraj, Uttar Pradesh, India"
 )
 
-road_network = nx.Graph()
-
-# Add road connections
-road_network.add_edge(
-    "A", "B",
-    risk_cost=calculate_risk_cost(2, "Low")
+result = calculate_real_route(
+    graph,
+    25.4358, 81.8463,
+    25.4484, 81.8330,
+    reports=[]
 )
 
-road_network.add_edge(
-    "B", "D",
-    risk_cost=calculate_risk_cost(2, "Low")
-)
+print("\n--- REAL ROUTING TEST ---")
+print("Status:", result["status"])
 
-road_network.add_edge(
-    "A", "C",
-    risk_cost=calculate_risk_cost(3, "Low")
-)
+if result["status"] == "Route Found":
 
-road_network.add_edge(
-    "C", "D",
-    risk_cost=calculate_risk_cost(3, "Low")
-)
+    print("Distance:", result["distance_m"], "metres")
+    print("Risk Cost:", result["total_risk_cost"])
+    print("Road Nodes:", len(result["route"]))
 
-# High-risk road
-road_network.add_edge(
-    "A", "D",
-    risk_cost=calculate_risk_cost(1, "Critical")
-)
+    print(
+        "Alternative Routes:",
+        len(result["alternative_routes"])
+    )
 
-result = calculate_route(
-    road_network,
-    "A",
-    "D"
-)
+    for i, route in enumerate(
+        result["alternative_routes"], start=1
+    ):
+        print(f"\nRoute {i}")
+        print("Distance:", route["distance_m"], "metres")
+        print("Risk Cost:", route["risk_cost"])
 
-print("Route Status:", result["status"])
-print("Recommended Route:", result["route"])
-print("Total Route Cost:", result["total_cost"])
+else:
+    print("No route available.")

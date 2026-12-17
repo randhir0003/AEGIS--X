@@ -1,8 +1,18 @@
+# Python
 venv/
 .venv/
 __pycache__/
 *.pyc
+
+# Database and secrets
 *.db
 .env
 .streamlit/secrets.toml
+
+# Downloaded road network and cache
+data/*.graphml
+cache/
+.cache/
+
+# OS files
 .DS_Store
