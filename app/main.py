@@ -81,6 +81,13 @@ st.markdown("""
     --ax-shadow: 0 5px 18px rgba(15, 35, 60, .055);
 }
 
+/* AEGIS-X header eyebrow — restore dark navy text */
+.aegis-page-header .aegis-eyebrow {
+    color: #142B45 !important;
+    -webkit-text-fill-color: #142B45 !important;
+    opacity: 1 !important;
+}
+
 /* Main canvas and spacing */
 .stApp, [data-testid="stAppViewContainer"] {
     background: var(--ax-bg) !important;
@@ -91,7 +98,7 @@ st.markdown("""
 }
 .block-container {
     max-width: 1500px !important;
-    padding: 1.65rem clamp(1rem, 3vw, 2.4rem) 3rem !important;
+    padding: 5rem clamp(1rem, 3vw, 2.4rem) 3rem !important;
 }
 
 /* Typography */
@@ -471,7 +478,7 @@ if page == "Overview":
     st.markdown(
         """
         <div class="aegis-page-header">
-            <div class="aegis-eyebrow">AEGIS-X / DISASTER INTELLIGENCE NETWORK</div>
+            <div class="aegis-eyebrow" style="color:#10243A !important; -webkit-text-fill-color:#10243A !important; opacity:1 !important; visibility:visible !important; font-weight:800 !important;">AEGIS-X / DISASTER INTELLIGENCE NETWORK</div>
             <h1>Disaster Intelligence Dashboard</h1>
             <p>Evidence-Aware Disaster Intelligence &amp; Adaptive Routing Network</p>
         </div>
